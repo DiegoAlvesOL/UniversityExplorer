@@ -1,0 +1,35 @@
+@using UniversityExplorer.Models
+
+
+<label for="countrySelect" class="form-label">Country</label>
+<select id="countrySelect" class="form-select" @onchange="HandleCountryChangedAsync">
+    <option value="">Select Country</option>
+    @foreach (var country in Countries)
+    {
+        <option value="@country.CountryName" selected="@(country.CountryName == SelectedCountryName)">
+            @country.CountryName
+        </option>
+    }
+</select>
+
+@code {
+    [Parameter]
+    public List<Country> Countries { get; set; } = new List<Country>();
+    
+    [Parameter]
+    public string? SelectedCountryName { get; set; }
+    
+    [Parameter]
+    public EventCallback<Country> OnCountrySelected {  get; set; }
+
+    private async Task HandleCountryChangedAsync(ChangeEventArgs changeEventArgs)
+    {
+        var selectedCountryName = changeEventArgs.Value?.ToString();
+        
+        var selectedCountry = Countries.FirstOrDefault(country => country.CountryName == selectedCountryName);
+        if (selectedCountry != null)
+        {
+            await OnCountrySelected.InvokeAsync(selectedCountry);
+        }
+    }
+}

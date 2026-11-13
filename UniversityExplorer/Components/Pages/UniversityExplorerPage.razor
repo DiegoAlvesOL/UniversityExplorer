@@ -1,10 +1,52 @@
 @page "/university-explorer"
-
+@using UniversityExplorer.Models
+@using UniversityExplorer.Services
+@inject CountryService CountryService
 
 <PageTitle>University Explorer</PageTitle>
 
 <h1>University Explorer</h1>
 
+@if (isLoadingCountries)
+{
+    <p>Loading countries...</p>
+}
+else if (hasCountriesError){
+    <div class="alert alert-danger">It was not possible to get the countries</div>
+}
+else
+{
+    <CountrySelector Countries="countries"
+                     SelectedCountryName="selectedCountry?.CountryName"
+                     OnCountrySelected="HandleCountrySelectedAsync"></CountrySelector>
+}
+
+
 @code {
-    
+    private List<Country> countries = new List<Country>();
+    private Country? selectedCountry;
+    private bool isLoadingCountries = true;
+    private bool hasCountriesError;
+
+
+    protected override async Task OnInitializedAsync()    {
+        try
+        {
+            countries = await CountryService.GetAllCountriesAsync();
+        }
+        catch (Exception)
+        {
+            hasCountriesError = true;
+        }
+        finally
+        {
+            isLoadingCountries = false;
+        }
+    }
+
+    private Task HandleCountrySelectedAsync(Country country)
+    {
+        selectedCountry = country;
+        return Task.CompletedTask;
+    }
 }
