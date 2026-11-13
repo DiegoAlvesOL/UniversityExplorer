@@ -1,10 +1,21 @@
 using UniversityExplorer.Components;
+using UniversityExplorer.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddHttpClient<CountryService>(httpClient =>
+{
+    httpClient.BaseAddress = new Uri("https://countries.dev/");
+});
+
+builder.Services.AddHttpClient<UniversityService>(httpCliente =>
+{
+    httpCliente.BaseAddress = new Uri("http://universities.hipolabs.com/");
+});
 
 var app = builder.Build();
 
