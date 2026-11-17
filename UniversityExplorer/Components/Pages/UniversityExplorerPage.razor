@@ -2,6 +2,9 @@
 @using UniversityExplorer.Models
 @using UniversityExplorer.Services
 @inject CountryService CountryService
+@inject UniversityService UniversityService
+
+
 
 <PageTitle>University Explorer</PageTitle>
 
@@ -22,6 +25,33 @@ else
     @if (selectedCountry != null)
     {
         <CountryDetails Country="selectedCountry"></CountryDetails>
+        
+        <h2 class="mb-4">Universities in @selectedCountry.CountryName</h2>
+        
+        @if (isLoadingUniversities)
+        {
+            <p>Loading universities...</p>
+            
+        }
+        else if(hasUniversitiesError)
+        {
+            <div class="alert alert-danger">It was not possible to access any universities </div>
+        }
+        else if (universities.Count == 0)
+        {
+            <p>No universities found in this country</p>
+        }
+        else
+        {
+            <div class="row g-3">
+                @foreach (var university in universities)
+                {
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <UniversityCard University="university" OnSelect="HandleUniversitySelected"></UniversityCard>
+                    </div>
+                }
+            </div>
+        }
     }
 }
 
@@ -31,6 +61,12 @@ else
     private Country? selectedCountry;
     private bool isLoadingCountries = true;
     private bool hasCountriesError;
+    
+    
+    private List<University> universities = new List<University>();
+    private University? selectedUniversity;
+    private bool isLoadingUniversities;
+    private bool hasUniversitiesError;
 
 
     protected override async Task OnInitializedAsync()    {
@@ -48,9 +84,31 @@ else
         }
     }
 
-    private Task HandleCountrySelectedAsync(Country country)
+    private async Task HandleCountrySelectedAsync(Country country)
     {
         selectedCountry = country;
-        return Task.CompletedTask;
+        selectedUniversity = null;
+        universities = new List<University>();
+        hasUniversitiesError = false;
+        isLoadingUniversities = true;
+
+        try
+        {
+            universities = await UniversityService.GetUniversitiesByCountryAsync(country.CountryName);
+
+        }
+        catch (Exception)
+        {
+            hasUniversitiesError = true;
+        }
+        finally
+        {
+            isLoadingUniversities = false;
+        }
+    }
+
+    private void HandleUniversitySelected(University university)
+    {
+        selectedUniversity = university;
     }
 }
