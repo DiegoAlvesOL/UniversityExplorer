@@ -1,0 +1,29 @@
+@using UniversityExplorer.Models
+<div class="card mb-3">
+    <div class="card-header">Country Details</div>
+    <div class="card-body">
+        <p class="mb-1"><strong>Country:</strong> @Country.CountryName</p>
+        <p class="mb-1"><strong>Capital:</strong> @CapitalText</p>
+        <p class="mb-1"><strong>Region:</strong> @Country.Region</p>
+        <p class="mb-1"><strong>Population:</strong> @Country.Population.ToString("N0")</p>
+        <p class="mb-0"><strong>Flag:</strong> @Country.Flag</p>
+    </div>
+
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public Country Country{get; set;} = new Country();
+
+    private string CapitalText
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(Country.CountryCapital))
+            {
+                return"Not Available";
+            }
+            return Country.CountryCapital;
+        }
+    }
+}
