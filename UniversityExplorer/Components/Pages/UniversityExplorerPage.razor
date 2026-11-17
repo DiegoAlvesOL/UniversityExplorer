@@ -19,6 +19,10 @@ else
     <CountrySelector Countries="countries"
                      SelectedCountryName="selectedCountry?.CountryName"
                      OnCountrySelected="HandleCountrySelectedAsync"></CountrySelector>
+    @if (selectedCountry != null)
+    {
+        <CountryDetails Country="selectedCountry"></CountryDetails>
+    }
 }
 
 
