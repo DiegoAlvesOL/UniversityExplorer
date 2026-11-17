@@ -1,0 +1,34 @@
+@using UniversityExplorer.Models
+<div class="card h-100">
+    <div class="card-body">
+        <h5 class="card-title">@University.UniversityName</h5>
+        <p class="card-text mb-1">@University.Country</p>
+        
+        @if (!string.IsNullOrEmpty(Website))
+        {
+            <p class="card-text mb-2">
+                <a href="@Website" target="_blank">@Website</a>
+            </p>
+        }
+        <button type="button" class="btn btn-sm btn-outline-primary" @onclick="HandleSelectClickAsync">
+            View details
+        </button>
+    </div>
+</div>
+@code {
+    [Parameter, EditorRequired]
+    public University University { get; set; } = new University();
+    
+    [Parameter]
+    public EventCallback<University> OnSelect { get; set; }
+    
+    private string? Website => University.WebPages.FirstOrDefault();
+
+
+    private async Task HandleSelectClickAsync()
+    {
+        await OnSelect.InvokeAsync(University);
+    }
+    
+
+}
