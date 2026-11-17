@@ -1,10 +1,87 @@
-@page "/student-applications" 
 
+@page "/student-applications"
+@using UniversityExplorer.Models
+@using UniversityExplorer.Services
+@inject StudentApplicationService StudentApplicationService
+@inject NavigationManager NavigationManager
 
 <PageTitle>Student Applications</PageTitle>
 
 <h1>Student Applications</h1>
 
+@if (isLoading)
+{
+    <p>Loading applications...</p>
+}
+else if (hasError)
+{
+    <div class="alert alert-danger">Unable to retrieve student applications.</div>
+}
+else if (applications.Count == 0)
+{
+    <p>No student applications found.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Student Name</th>
+                    <th>University Name</th>
+                    <th>Country</th>
+                    <th>Course Name</th>
+                    <th>Application Date</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var application in applications)
+                {
+                    <tr>
+                        <td>@application.Id</td>
+                        <td>@application.StudentName</td>
+                        <td>@application.UniversityName</td>
+                        <td>@application.Country</td>
+                        <td>@application.CourseName</td>
+                        <td>Not available</td>
+                        <td>
+                            <button type="button" class="btn btn-sm btn-primary"
+                                    @onclick="() => NavigateToEdit(application.Id)">
+                                Edit
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
 @code {
-    
+    private List<StudentApplication> applications = new List<StudentApplication>();
+    private bool isLoading = true;
+    private bool hasError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            applications = await StudentApplicationService.GetAllAsync();
+        }
+        catch (Exception)
+        {
+            hasError = true;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void NavigateToEdit(int applicationId)
+    {
+        NavigationManager.NavigateTo($"/student-applications/edit/{applicationId}");
+    }
 }
