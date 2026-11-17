@@ -1,0 +1,42 @@
+@using UniversityExplorer.Models
+<div class="card mt-4">
+    <div class="card-header">University Details</div>
+    <div class="card-body">
+        <p class="mb-1"><strong>University Name:</strong> @University.UniversityName</p>
+        <p class="mb-1"><strong>Country:</strong> @University.Country</p>
+        <p class="mb-1">
+            <strong>Website:</strong>
+            @if (!string.IsNullOrEmpty(Website))
+            {
+                <a href="@Website" target="_blank">@Website</a>
+            }
+            else
+            {
+                <span>Not available</span>
+            }
+            
+        </p>
+        <p class="mb-0"><strong>Domain:</strong> @DomainText</p>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public University University { get; set; } = new University();
+    
+    private string? Website => University.WebPages.FirstOrDefault();
+
+    private string DomainText
+    {
+        get
+        {
+            if (University.Domains.Count == 0)
+            {
+                return "Not available";
+            }
+
+            return string.Join(", ", University.Domains);
+        }
+    }
+    
+}
