@@ -43,14 +43,26 @@ else
         }
         else
         {
-            <div class="row g-3">
-                @foreach (var university in universities)
-                {
-                    <div class="col-12 col-md-6 col-lg-4">
-                        <UniversityCard University="university" OnSelect="HandleUniversitySelected"></UniversityCard>
-                    </div>
-                }
-            </div>
+            <input class="form-control mb-3"
+                   @bind="SearchText"
+                   @bind:event="oninput"
+                   placeholder="Search university"/>
+            
+            @if (FilteredUniversities.Count == 0)
+            {
+                <p>No universities match your search.</p>
+            }
+            else
+            {
+                <div class="row g-3">
+                    @foreach (var university in FilteredUniversities)
+                    {
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <UniversityCard University="university" OnSelect="HandleUniversitySelected"></UniversityCard>
+                        </div>
+                    }
+                </div>
+            }
         }
     }
 }
@@ -67,8 +79,20 @@ else
     private University? selectedUniversity;
     private bool isLoadingUniversities;
     private bool hasUniversitiesError;
+    
+    private string SearchText { get; set; } = string.Empty;
 
-
+    private List<University> FilteredUniversities
+    {
+        get
+        {
+            return universities
+                .Where(university => university.UniversityName.Contains(
+                    SearchText, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+    }
+    
     protected override async Task OnInitializedAsync()    {
         try
         {
