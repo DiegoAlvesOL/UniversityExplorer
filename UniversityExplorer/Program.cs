@@ -17,6 +17,12 @@ builder.Services.AddHttpClient<UniversityService>(httpCliente =>
     httpCliente.BaseAddress = new Uri("http://universities.hipolabs.com/");
 });
 
+builder.Services.AddHttpClient<StudentApplicationService>(httpClient =>
+{
+    httpClient.BaseAddress = new Uri("https://edutots.net/api/");
+});
+
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
