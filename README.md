@@ -221,6 +221,41 @@ Legend: 🟢 implemented, 🔴 not implemented.
 | 3.7 | Dark mode | 🔴 |
 | 3.8 | bUnit tests | 🔴 |
 
+## Screenshots
+
+### 1. Home Page
+![Home Page](docs/screenshots/01-home-page.png)
+
+### 2. University Explorer Page
+![University Explorer Page](docs/screenshots/02-university-explorer-page.png)
+
+### 3. Country Selected, Details Displayed
+![Country Selected](docs/screenshots/03-country-selected-details.png)
+
+### 4. Universities Loaded for the Selected Country
+![Universities Loaded](docs/screenshots/04-universities-loaded.png)
+
+### 5. University Search
+![University Search](docs/screenshots/05-university-search.png)
+
+### 6. University Details
+![University Details](docs/screenshots/06-university-details.png)
+
+### 7. Student Applications (GET)
+![Student Applications](docs/screenshots/07-student-applications-get.png)
+
+### 8. Create Student Application (POST)
+![Create Student Application](docs/screenshots/08-create-student-application-post.png)
+
+### 9. Edit Student Application (PUT)
+![Edit Student Application](docs/screenshots/09-edit-student-application-put.png)
+
+### 10. Loading State
+![Loading State](docs/screenshots/10-loading-state.png)
+
+### 11. Error Handling State
+![Error Handling State](docs/screenshots/11-error-state.png)
+
 
 ## Author
 
