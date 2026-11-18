@@ -15,6 +15,7 @@ Course: Full Stack Development, Dorset College Dublin (CA2).
 7. Create Student Application (POST) with validation and a success message.
 8. Edit Student Application (PUT) with the form pre-filled and a redirect to the list after saving.
 9. Loading and error messages in every API call.
+10. Delete student application (DELETE) with a Confirm and Cancel step. This is an optional distinction feature.
 
 ## APIs Used
 
@@ -22,7 +23,7 @@ Course: Full Stack Development, Dorset College Dublin (CA2).
 |---|---|---|
 | Countries API (countries.dev) | `https://countries.dev/` | List of countries and country details |
 | Universities API (Hipolabs) | `http://universities.hipolabs.com/` | Universities by country (`search?country=`) |
-| Edutots Student Application API | `https://edutots.net/api/` | Student applications (GET, POST, PUT) |
+| Edutots Student Application API | `https://edutots.net/api/` | Student applications (GET, POST, PUT, DELETE) |
 
 ## Tech Stack
 
@@ -205,7 +206,7 @@ Legend: 🟢 implemented, 🔴 not implemented.
 | 0. Foundation | Project created, on GitHub, with menu and empty pages | 🟢 0.1, 0.2 | 2 |
 | 1. API Mashup | Complete University Explorer page | 🟢 1.1 to 1.6 | 6 |
 | 2. Student Applications | GET, POST and PUT with a reusable form | 🟢 2.1 to 2.4 | 4 |
-| 3. Distinction (optional) | Extra features | 🔴 3.1 to 3.8 | 8 |
+| 3. Distinction (optional) | Extra features | 🟢 3.1, 🔴 3.2 to 3.8 | 8 |
 | 4. Delivery | Review, README with screenshots and submission | 🟢 4.1 to 4.3 | 3 |
 
 ## Distinction Features (optional)
