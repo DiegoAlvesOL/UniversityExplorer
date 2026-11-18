@@ -1,9 +1,53 @@
+
 @page "/student-applications/create"
+@using UniversityExplorer.Models
+@using UniversityExplorer.Services
+@inject StudentApplicationService StudentApplicationService
 
 <PageTitle>Create Student Application</PageTitle>
 
 <h1>Create Student Application</h1>
 
+@if (showSuccessMessage)
+{
+    <div class="alert alert-success">Application submitted successfully.</div>
+}
+
+@if (hasError)
+{
+    <div class="alert alert-danger">Unable to submit the application.</div>
+}
+
+<StudentApplicationForm Model="newApplication"
+                        SubmitButtonText="Submit application"
+                        IsSaving="isSaving"
+                        OnSubmit="HandleSubmitAsync" />
+
 @code {
-    
+    private StudentApplication newApplication = new StudentApplication();
+    private bool isSaving;
+    private bool hasError;
+    private bool showSuccessMessage;
+
+    private async Task HandleSubmitAsync(StudentApplication application)
+    {
+        isSaving = true;
+        hasError = false;
+        showSuccessMessage = false;
+
+        try
+        {
+            await StudentApplicationService.CreateAsync(application);
+            showSuccessMessage = true;
+            newApplication = new StudentApplication();
+        }
+        catch (Exception)
+        {
+            hasError = true;
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
 }

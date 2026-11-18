@@ -1,0 +1,58 @@
+@using UniversityExplorer.Models
+<EditForm Model="Model" OnValidSubmit="HandleValidSubmitAsync">
+    <DataAnnotationsValidator />
+
+    <div class="mb-3">
+        <label class="form-label" for="studentName">Student Name</label>
+        <InputText id="studentName" class="form-control" @bind-Value="Model.StudentName" />
+        <ValidationMessage For="() => Model.StudentName" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="email">Email Address</label>
+        <InputText id="email" class="form-control" @bind-Value="Model.Email" />
+        <ValidationMessage For="() => Model.Email" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="country">Country</label>
+        <InputText id="country" class="form-control" @bind-Value="Model.Country" />
+        <ValidationMessage For="() => Model.Country" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="universityName">University Name</label>
+        <InputText id="universityName" class="form-control" @bind-Value="Model.UniversityName" />
+        <ValidationMessage For="() => Model.UniversityName" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label" for="courseName">Course Name</label>
+        <InputText id="courseName" class="form-control" @bind-Value="Model.CourseName" />
+        <ValidationMessage For="() => Model.CourseName" />
+    </div>
+
+    <button type="submit" class="btn btn-primary" disabled="@IsSaving">@SubmitButtonText</button>
+</EditForm>
+
+@code {
+    
+    [Parameter, EditorRequired]
+    public StudentApplication Model { get; set; } = new StudentApplication();
+
+    
+    [Parameter]
+    public string SubmitButtonText { get; set; } = "Submit";
+
+    
+    [Parameter]
+    public bool IsSaving { get; set; }
+    
+    [Parameter]
+    public EventCallback<StudentApplication> OnSubmit { get; set; }
+
+    private async Task HandleValidSubmitAsync()
+    {
+        await OnSubmit.InvokeAsync(Model);
+    }
+}
