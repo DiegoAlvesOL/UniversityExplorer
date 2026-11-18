@@ -1,11 +1,83 @@
 @page "/student-applications/edit/{id:int}"
+@using UniversityExplorer.Models
+@using UniversityExplorer.Services
+@inject StudentApplicationService StudentApplicationService
+@inject NavigationManager NavigationManager
 
 <PageTitle>Edit Application</PageTitle>
 
-
 <h1>Edit Application</h1>
 
+@if (isLoading)
+{
+    <p>Loading application...</p>
+}
+else if (hasLoadError)
+{
+    <div class="alert alert-danger">Unable to retrieve the application.</div>
+}
+else if (application == null)
+{
+    <p>Application not found.</p>
+}
+else
+{
+    @if (hasSaveError)
+    {
+        <div class="alert alert-danger">Unable to update the application.</div>
+    }
+
+    <StudentApplicationForm Model="application"
+                            SubmitButtonText="Save changes"
+                            IsSaving="isSaving"
+                            OnSubmit="HandleSubmitAsync" />
+}
+
 @code {
+    
     [Parameter]
     public int Id { get; set; }
+
+    private StudentApplication? application;
+    private bool isLoading = true;
+    private bool isSaving;
+    private bool hasLoadError;
+    private bool hasSaveError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            application = await StudentApplicationService.GetByIdAsync(Id);
+        }
+        catch (Exception)
+        {
+            hasLoadError = true;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task HandleSubmitAsync(StudentApplication updatedApplication)
+    {
+        isSaving = true;
+        hasSaveError = false;
+
+        try
+        {
+            updatedApplication.Id = Id;
+            await StudentApplicationService.UpdateAsync(Id, updatedApplication);
+            NavigationManager.NavigateTo("/student-applications");
+        }
+        catch (Exception)
+        {
+            hasSaveError = true;
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
 }
