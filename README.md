@@ -15,6 +15,7 @@ Course: Full Stack Development, Dorset College Dublin (CA2).
 7. Create Student Application (POST) with validation and a success message.
 8. Edit Student Application (PUT) with the form pre-filled and a redirect to the list after saving.
 9. Loading and error messages in every API call.
+10. Delete student application (DELETE) with a Confirm and Cancel step. This is an optional distinction feature.
 
 ## APIs Used
 
@@ -22,7 +23,7 @@ Course: Full Stack Development, Dorset College Dublin (CA2).
 |---|---|---|
 | Countries API (countries.dev) | `https://countries.dev/` | List of countries and country details |
 | Universities API (Hipolabs) | `http://universities.hipolabs.com/` | Universities by country (`search?country=`) |
-| Edutots Student Application API | `https://edutots.net/api/` | Student applications (GET, POST, PUT) |
+| Edutots Student Application API | `https://edutots.net/api/` | Student applications (GET, POST, PUT, DELETE) |
 
 ## Tech Stack
 
@@ -205,7 +206,7 @@ Legend: 🟢 implemented, 🔴 not implemented.
 | 0. Foundation | Project created, on GitHub, with menu and empty pages | 🟢 0.1, 0.2 | 2 |
 | 1. API Mashup | Complete University Explorer page | 🟢 1.1 to 1.6 | 6 |
 | 2. Student Applications | GET, POST and PUT with a reusable form | 🟢 2.1 to 2.4 | 4 |
-| 3. Distinction (optional) | Extra features | 🔴 3.1 to 3.8 | 8 |
+| 3. Distinction (optional) | Extra features | 🟢 3.1, 🔴 3.2 to 3.8 | 8 |
 | 4. Delivery | Review, README with screenshots and submission | 🟢 4.1 to 4.3 | 3 |
 
 ## Distinction Features (optional)
@@ -220,6 +221,41 @@ Legend: 🟢 implemented, 🔴 not implemented.
 | 3.6 | Responsive design review | 🔴 |
 | 3.7 | Dark mode | 🔴 |
 | 3.8 | bUnit tests | 🔴 |
+
+## Screenshots
+
+### 1. Home Page
+![Home Page](docs/screenshots/01-home-page.png)
+
+### 2. University Explorer Page
+![University Explorer Page](docs/screenshots/02-university-explorer-page.png)
+
+### 3. Country Selected, Details Displayed
+![Country Selected](docs/screenshots/03-country-selected-details.png)
+
+### 4. Universities Loaded for the Selected Country
+![Universities Loaded](docs/screenshots/04-universities-loaded.png)
+
+### 5. University Search
+![University Search](docs/screenshots/05-university-search.png)
+
+### 6. University Details
+![University Details](docs/screenshots/06-university-details.png)
+
+### 7. Student Applications (GET)
+![Student Applications](docs/screenshots/07-student-applications-get.png)
+
+### 8. Create Student Application (POST)
+![Create Student Application](docs/screenshots/08-create-student-application-post.png)
+
+### 9. Edit Student Application (PUT)
+![Edit Student Application](docs/screenshots/09-edit-student-application-put.png)
+
+### 10. Loading State
+![Loading State](docs/screenshots/10-loading-state.png)
+
+### 11. Error Handling State
+![Error Handling State](docs/screenshots/11-error-state.png)
 
 
 ## Author

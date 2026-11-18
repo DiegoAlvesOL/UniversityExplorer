@@ -14,6 +14,8 @@ public class CountryService
 
     public async Task<List<Country>> GetAllCountriesAsync()
     {
+        // That await is just to display the loading screen
+        // await Task.Delay(4000);
         var countries = await _httpClient.GetFromJsonAsync<List<Country>>("countries");
 
         if (countries == null)

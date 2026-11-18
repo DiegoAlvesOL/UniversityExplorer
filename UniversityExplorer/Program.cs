@@ -7,6 +7,13 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+
+// // just to simulate the host not found error
+// builder.Services.AddHttpClient<CountryService>(httpClient =>
+// {
+//     httpClient.BaseAddress = new Uri("https://invalid.example/");
+// });
+
 builder.Services.AddHttpClient<CountryService>(httpClient =>
 {
     httpClient.BaseAddress = new Uri("https://countries.dev/");
