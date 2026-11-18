@@ -47,4 +47,10 @@ public class StudentApplicationService
         var response = await _httpClient.PutAsJsonAsync($"studentapplication/{id}", application);
         response.EnsureSuccessStatusCode();
     }
+
+    public async Task DeleteAsync(int id)
+    {
+        var response = await _httpClient.DeleteAsync($"studentapplication/{id}");
+        response.EnsureSuccessStatusCode();
+    }
 }

@@ -212,7 +212,7 @@ Legend: 🟢 implemented, 🔴 not implemented.
 
 | Card | Feature | Status |
 |---|---|---|
-| 3.1 | Delete application with confirmation | 🔴 |
+| 3.1 | Delete application with confirmation | 🟢 |
 | 3.2 | Sort universities by name | 🔴 |
 | 3.3 | Favorites with Local Storage | 🔴 |
 | 3.4 | Universities pagination | 🔴 |
